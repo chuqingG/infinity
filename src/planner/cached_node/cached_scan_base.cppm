@@ -19,10 +19,10 @@ export module cached_scan_base;
 import stl;
 import cached_node_base;
 import logical_node_type;
+import base_table_ref;
 
 namespace infinity {
 
-class BaseTableRef;
 class PhysicalScanBase;
 
 export class CachedScanBase : public CachedNodeBase {

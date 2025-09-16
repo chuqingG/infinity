@@ -23,7 +23,6 @@ import logical_node_type;
 
 namespace infinity {
 
-class BaseTableRef;
 class MatchExpression;
 class BaseExpression;
 class LogicalMatch;

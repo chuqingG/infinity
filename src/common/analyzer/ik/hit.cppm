@@ -6,7 +6,6 @@ import stl;
 
 namespace infinity {
 
-class DictSegment;
 export class Hit {
 public:
     static constexpr int UNMATCH = 0x00000000;
@@ -15,7 +14,7 @@ public:
 
     int hit_state_{UNMATCH};
 
-    DictSegment *matched_dict_segment_ = nullptr;
+    void *matched_dict_segment_ = nullptr;
 
     int begin_ = 0;
 
@@ -33,9 +32,9 @@ public:
 
     void SetUnmatch() { hit_state_ = UNMATCH; }
 
-    DictSegment *GetMatchedDictSegment() const { return matched_dict_segment_; }
+    void *GetMatchedDictSegment() const { return matched_dict_segment_; }
 
-    void SetMatchedDictSegment(DictSegment *matched_dict_segment_);
+    void SetMatchedDictSegment(void *matched_dict_segment) { matched_dict_segment_ = matched_dict_segment; }
 
     int GetBegin() const { return begin_; }
 

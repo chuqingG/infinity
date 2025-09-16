@@ -51,7 +51,7 @@ Hit *DictSegment::Match(const Vector<wchar_t> &char_array, int begin, int length
             }
             if (ds->HasNextNode()) {
                 search_hit->SetPrefix();
-                search_hit->SetMatchedDictSegment(ds);
+                search_hit->SetMatchedDictSegment(static_cast<void *>(ds));
             }
             return search_hit;
         }

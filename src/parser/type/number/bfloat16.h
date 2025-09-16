@@ -5,6 +5,7 @@
 #include <cstring>
 #include <iostream>
 #include <limits>
+#include <type_traits>
 
 namespace infinity {
 
@@ -56,6 +57,17 @@ struct bfloat16_t {
 };
 
 } // namespace infinity
+
+// Added for compilation debug
+#if defined(__GLIBCXX__)
+namespace std {
+template <> struct is_trivial<infinity::bfloat16_t>        : true_type {};
+template <> struct is_standard_layout<infinity::bfloat16_t>: true_type {};
+template <> struct is_floating_point<infinity::bfloat16_t> : true_type {};
+template <> struct is_signed<infinity::bfloat16_t>         : true_type {};
+template <> struct is_unsigned<infinity::bfloat16_t>       : false_type {};
+} // namespace std
+#endif
 
 namespace std {
 

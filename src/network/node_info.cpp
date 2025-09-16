@@ -62,7 +62,7 @@ String NodeInfo::node_ip() const {
 
 bool NodeInfo::IsSameNode(const NodeInfo &other) {
     std::unique_lock locker(node_mutex_);
-    if (node_name_ == other.node_name_ && ip_address_ == other.ip_address_ && port_ == other.port_) {
+    if (node_name_ == other.node_name_.c_str() && ip_address_ == other.ip_address_.c_str() && port_ == other.port_) {
         return true;
     } else {
         return false;

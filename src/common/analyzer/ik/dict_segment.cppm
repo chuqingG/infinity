@@ -1,6 +1,7 @@
 module;
 
 export module ik_dict_segment;
+export import :types; // ensure forward decl is part of this module
 
 import stl;
 import hit;
